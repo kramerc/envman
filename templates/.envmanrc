@@ -12,6 +12,7 @@ export DOTFILES_REPO=git@github.com:kramerc/dotfiles.git
 
 # Define dotfiles to manage
 export DOTFILES=(
+  zshenv
   zshrc
   vimrc
 )
