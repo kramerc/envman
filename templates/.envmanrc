@@ -11,15 +11,16 @@ export DOTFILES_DIR=~/.dotfiles
 export DOTFILES_REPO=git@github.com:kramerc/dotfiles.git
 
 # Define dotfiles to manage
-export DOTFILES=(
-  zshenv
-  zshrc
-  vimrc
-)
-# The list of dotfiles can also by managed by command substitution
-#
-# Example: To use all dotfiles at the root of the repo:
-# export DOTFILES=$(find $DOTFILES_DIR -mindepth 1 -maxdepth 1 -exec basename {} \; 2>/dev/null | grep -Ev "^\.")
+# By default, all files at the root of the repo are used, except for those
+# starting with a dot
+export DOTFILES=$(find $DOTFILES_DIR -mindepth 1 -maxdepth 1 -exec basename {} \; 2>/dev/null | grep -Ev "^\.")
+
+# To choose the dotfiles instead, list them without the leading dot:
+# export DOTFILES=(
+#   zshenv
+#   zshrc
+#   vimrc
+# )
 
 #
 # tmux

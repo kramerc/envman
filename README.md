@@ -42,7 +42,8 @@ envman can be configured in the `.envmanrc` file in your home directory. Boolean
 
 
 * `DOTFILES` - Array of dotfiles to manage  
-  These should be a list of files and paths without the leading `.`
+  These should be a list of files and paths without the leading `.`  
+  The template uses every file at the root of the dotfiles repo, except for those starting with a `.`
 
 
 * `VIM_DIR` - Path of `.vim`   
