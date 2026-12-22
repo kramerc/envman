@@ -63,6 +63,10 @@ else
   popd > /dev/null
 fi
 
+# Reload the config, as DOTFILES may be built from the files in the repo, which
+# could have just changed
+source ~/.envmanrc
+
 # Ensure links are set up
 for file in ${DOTFILES[@]}; do
   if [ ! -L ~/.$file ] && [ -e ~/.$file ]; then
