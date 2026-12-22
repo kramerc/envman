@@ -172,3 +172,39 @@ if which zsh > /dev/null; then
     done
   fi
 fi
+
+#
+# alternatives
+#
+
+if which update-alternatives > /dev/null 2>&1; then
+  for alternative in "${ALTERNATIVES[@]}"; do
+    IFS="|" read -r NAME LINK TARGET PRIORITY <<< "$alternative"
+
+    if [ ! -x "$TARGET" ]; then
+      echo "Skipping alternative ${NAME}, $TARGET is not installed"
+      continue
+    fi
+
+    # Check if it's already registered
+    if update-alternatives --query "$NAME" 2> /dev/null | grep -qxF "Alternative: $TARGET"; then
+      continue
+    fi
+
+    # Never replace a file that belongs to something else, such as a package
+    if [ -e "$LINK" ] || [ -L "$LINK" ]; then
+      if [ "$(readlink "$LINK")" != "/etc/alternatives/$NAME" ]; then
+        echo "WARNING: Skipping alternative ${NAME}, $LINK already exists"
+        continue
+      fi
+    fi
+
+    echo "Adding alternative ${NAME}..."
+
+    if [ "$(id -u)" -eq 0 ]; then
+      update-alternatives --install "$LINK" "$NAME" "$TARGET" "${PRIORITY:-50}"
+    else
+      sudo update-alternatives --install "$LINK" "$NAME" "$TARGET" "${PRIORITY:-50}"
+    fi
+  done
+fi

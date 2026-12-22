@@ -63,3 +63,16 @@ export OH_MY_ZSH_CUSTOM_PLUGINS=(
 export OH_MY_ZSH_CUSTOM_THEMES=(
   "kramerc.zsh-theme|https://gist.githubusercontent.com/kramerc/a3cf3d0adfbbb30e3d26/raw/kramerc.zsh-theme"
 )
+
+#
+# alternatives
+#
+
+# Programs to register with update-alternatives (Debian-based systems only)
+# The format for each entry is name|link|path|priority
+#
+# Example: To make gh from Homebrew available at /usr/bin/gh:
+# export ALTERNATIVES=(
+#   "gh|/usr/bin/gh|/home/linuxbrew/.linuxbrew/bin/gh|50"
+# )
+export ALTERNATIVES=()

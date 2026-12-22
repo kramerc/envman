@@ -73,3 +73,9 @@ envman can be configured in the `.envmanrc` file in your home directory. Boolean
 
 * `OH_MY_ZSH_CUSTOM_THEMES` - Array of custom oh-my-zsh themes, all of which should be direct raw links  
   The format for each entry is `name|url`
+
+### alternatives
+
+* `ALTERNATIVES` - Array of programs to register with `update-alternatives`, on Debian-based systems  
+  The format for each entry is `name|link|path|priority`, where the priority defaults to `50`  
+  Uses `sudo` when there is something to add, and skips an entry if its program isn't installed or its link belongs to something else
