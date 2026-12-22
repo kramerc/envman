@@ -89,6 +89,15 @@ if [ $TMUX_TPM_PLUGIN ]; then
     git pull
     popd > /dev/null
   fi
+
+  if [ "$TMUX_TPM_INSTALL_PLUGINS" = "1" ] && which tmux > /dev/null 2>&1; then
+    echo "Installing tmux plugins..."
+
+    # Use a separate tmux server, so running sessions are left alone
+    tmux -L envman -f /dev/null start-server \; \
+      set-environment -g TMUX_PLUGIN_MANAGER_PATH "$TMUX_PLUGINS_DIR/" \; \
+      run-shell "$TMUX_TPM_DIR/bin/install_plugins"
+  fi
 fi
 
 #

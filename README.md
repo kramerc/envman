@@ -58,6 +58,13 @@ envman can be configured in the `.envmanrc` file in your home directory. Boolean
 
 * `VUNDLE_INSTALL_PLUGINS` - (Boolean) Install Vundle plugins on first install?
 
+### tmux
+
+* `TMUX_TPM_PLUGIN` - (Boolean) Whether to install Tmux Plugin Manager if it's not present
+
+
+* `TMUX_TPM_INSTALL_PLUGINS` - (Boolean) Whether to install any missing plugins listed in `.tmux.conf`
+
 ### zsh
 
 * `OH_MY_ZSH` - (Boolean) Whether to install oh-my-zsh if it's not present

@@ -31,6 +31,9 @@ export TMUX_TPM_DIR=$TMUX_PLUGINS_DIR/tpm
 # Install tmux tpm if not present?
 export TMUX_TPM_PLUGIN=1
 
+# Install missing tmux plugins listed in .tmux.conf?
+export TMUX_TPM_INSTALL_PLUGINS=1
+
 #
 # vim
 #
