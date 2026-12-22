@@ -137,7 +137,9 @@ if which vim > /dev/null; then
 
       if [ $VUNDLE_INSTALL_PLUGINS -eq 1 ]; then
         echo "Installing Vundle plugins..."
-        vim +PluginInstall +qall
+        # Use silent mode, as .vimrc can cause errors until its plugins are
+        # installed, and Vim would wait for a key press on each of them
+        vim -E -s -u ~/.vimrc +PluginInstall +qall
       fi
     fi
   fi
