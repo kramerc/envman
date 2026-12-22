@@ -31,10 +31,29 @@ fi
 # Begin
 #
 
+# Set up the config on the first run
 if [ ! -f ~/.envmanrc ]; then
-  echo "~/.envmanrc is missing."
-  echo "You need to configure envman first."
-  exit 1
+  # envman is usually run through a symlink, so find where it really is
+  ENVMAN_DIR=$(dirname "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")")
+
+  echo "Creating ~/.envmanrc from the template..."
+  if ! cp "$ENVMAN_DIR/templates/.envmanrc" ~/.envmanrc; then
+    echo "Failed to create ~/.envmanrc, exiting."
+    exit 1
+  fi
+
+  # Let the config be changed before it's used, if there's a terminal and an
+  # editor to do it with. $EDITOR may include arguments, so it isn't quoted.
+  CONFIG_EDITOR=${EDITOR:-vim}
+  if [ -t 0 ] && [ -t 1 ] && which ${CONFIG_EDITOR%% *} > /dev/null 2>&1; then
+    if ! $CONFIG_EDITOR ~/.envmanrc; then
+      rm -f ~/.envmanrc
+      echo "The editor exited with an error, so nothing was set up."
+      exit 1
+    fi
+  else
+    echo "Using the default config. Edit ~/.envmanrc to change it."
+  fi
 fi
 
 # Load the config

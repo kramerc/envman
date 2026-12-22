@@ -17,17 +17,15 @@ An environment manager crafted to my needs.
    ln -s ~/.envman/bin/envman ~/.local/bin
    ```
 
-3. Configure envman (see the [Configuration](#configuration) section below for options)
-   ```
-   cp ~/.envman/templates/.envmanrc ~/.envmanrc
-   vim ~/.envmanrc
-   ```
-
-4. Run envman for the first time
+3. Run envman
 
    ```
    envman
    ```
+
+   The first run creates `~/.envmanrc` from the [template](templates/.envmanrc) and opens it in `$EDITOR`, or `vim` if that isn't set. See the [Configuration](#configuration) section below for options. Set `DOTFILES_REPO` to your own repo, as the template uses mine.
+
+   envman continues once you quit the editor. To stop instead, make the editor exit with an error, such as with `:cq` in Vim.
 
 ## Configuration
 
