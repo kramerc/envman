@@ -28,14 +28,32 @@ if [ $CURL_INSTALLED -eq 0 ] && [ $WGET_INSTALLED -eq 0 ]; then
 fi
 
 #
+# Self-update
+#
+
+# envman is usually run through a symlink, so find where it really is
+ENVMAN_DIR=$(dirname "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")")
+
+# ENVMAN_UPDATED is set when envman has just restarted itself
+if [ -z "$ENVMAN_UPDATED" ] && [ -e "$ENVMAN_DIR/.git" ]; then
+  echo "Updating envman..."
+
+  ENVMAN_OLD_REV=$(git -C "$ENVMAN_DIR" rev-parse HEAD)
+
+  if ! git -C "$ENVMAN_DIR" pull --ff-only; then
+    echo "WARNING: Failed to update envman, continuing with the current version"
+  elif [ "$(git -C "$ENVMAN_DIR" rev-parse HEAD)" != "$ENVMAN_OLD_REV" ]; then
+    # Restart, so the rest of the run uses the new version
+    ENVMAN_UPDATED=1 exec "$ENVMAN_DIR/bin/envman" "$@"
+  fi
+fi
+
+#
 # Begin
 #
 
 # Set up the config on the first run
 if [ ! -f ~/.envmanrc ]; then
-  # envman is usually run through a symlink, so find where it really is
-  ENVMAN_DIR=$(dirname "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")")
-
   echo "Creating ~/.envmanrc from the template..."
   if ! cp "$ENVMAN_DIR/templates/.envmanrc" ~/.envmanrc; then
     echo "Failed to create ~/.envmanrc, exiting."

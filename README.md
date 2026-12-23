@@ -27,6 +27,10 @@ An environment manager crafted to my needs.
 
    envman continues once you quit the editor. To stop instead, make the editor exit with an error, such as with `:cq` in Vim.
 
+## Updating
+
+envman updates itself each time it runs, along with your dotfiles and plugins. If it can't, such as when you have conflicting local changes, it shows a warning and continues with the version you have.
+
 ## Configuration
 
 envman can be configured in the `.envmanrc` file in your home directory. Boolean options should be set to `1` for true and `0` for false.
