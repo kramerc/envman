@@ -59,7 +59,7 @@ envman can be configured in the `.envmanrc` file in your home directory. Boolean
 * `VUNDLE` - (Boolean) Whether to install Vundle if it's not present
 
 
-* `VUNDLE_INSTALL_PLUGINS` - (Boolean) Install Vundle plugins on first install?
+* `VUNDLE_INSTALL_PLUGINS` - (Boolean) Whether to install any missing plugins listed in `.vimrc`
 
 ### tmux
 

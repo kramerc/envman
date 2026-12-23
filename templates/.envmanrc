@@ -47,7 +47,7 @@ export VUNDLE_DIR=$VIM_BUNDLE_DIR/vundle
 # Install Vundle if not present?
 export VUNDLE=1
 
-# Install Vundle plugins on first install?
+# Install missing Vundle plugins listed in .vimrc?
 export VUNDLE_INSTALL_PLUGINS=1
 
 #

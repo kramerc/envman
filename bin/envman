@@ -152,13 +152,15 @@ if which vim > /dev/null; then
 
       mkdir -p $VIM_BUNDLE_DIR
       git clone https://github.com/gmarik/vundle.git $VUNDLE_DIR
+    fi
 
-      if [ $VUNDLE_INSTALL_PLUGINS -eq 1 ]; then
-        echo "Installing Vundle plugins..."
-        # Use silent mode, as .vimrc can cause errors until its plugins are
-        # installed, and Vim would wait for a key press on each of them
-        vim -E -s -u ~/.vimrc +PluginInstall +qall
-      fi
+    if [ "$VUNDLE_INSTALL_PLUGINS" = "1" ]; then
+      echo "Installing Vundle plugins..."
+
+      # Use silent mode, as .vimrc can cause errors until its plugins are
+      # installed, and Vim would wait for a key press on each of them. Git
+      # would also ask for a login if a plugin's repo doesn't exist.
+      GIT_TERMINAL_PROMPT=0 vim -E -s -u ~/.vimrc +PluginInstall +qall
     fi
   fi
 fi
